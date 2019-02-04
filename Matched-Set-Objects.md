@@ -103,7 +103,7 @@ msets[["4.1992"]] #equivalent to msets[[1]]
 [1]  2  3 13
 ```
 
-Calling `plot` on a `matched.set` object will display a histogram of the sizes of the matched sets. 
+Calling `plot` on a `matched.set` object will display a histogram of the sizes of the matched sets. The red line will show the number of empty matched sets (treated unit/time id pairs with no suitable controls for a match.  
 
 ```{r}
 plot(msets)
