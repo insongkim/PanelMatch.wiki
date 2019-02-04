@@ -108,7 +108,7 @@ Calling `plot` on a `matched.set` object will display a histogram of the sizes o
 ```{r}
 plot(msets)
 ```
-![](https://github.com/adamrauh/panel-data/blob/master/freqplot1.png)
+![](https://github.com/adamrauh/panel-data/blob/master/hist-mset.png)
 The `summary` function provides a variety of information about the sizes of matched sets, number of empty sets, lag size, and also a data frame with some useful summary overview information. This "overview" data frame from the `summary` function is actually what gets printed by default when calling `print` on a `matched.set` object, so if one wanted to interact with that `data.frame` object, you could do that with the `overview` item from  `summary`. The `summary` function also has an option to print only the `overview` data frame. Toggle this by setting `verbose = FALSE`
 
 ```{r}
@@ -151,7 +151,7 @@ $overview
 8      13 2003                3
 
 ```
-
+## Matched sets with the `DisplayTreatment` function
 Passing a matched set (one treated unit and its corresponding set of controls) to the `DisplayTreatment` function will visually highlight the lag window histories used to create the matched set. There is also an option to only display units from the matched set (and the treated unit), which can be achieved by setting `show.set.only` to `TRUE`.
 
 ```{r}
