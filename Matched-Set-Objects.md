@@ -6,18 +6,28 @@ DisplayTreatment(unit.id = "wbcode2", time.id = "year", treatment = 'dem', data 
 ```
 ![](https://github.com/adamrauh/panel-data/blob/master/dtplot0.png)
 
-We can use the new `findAllTreated` function to give us a list of treated units (their unique identifiers, and time of treatment) that might have a matched set of control units. This information comes in the form of a data frame object, with each row representing a particular pair. Then we can use the output of this function to help find matched sets. This is done using the `get.matchedsets` function. It is capable of handling a single id + t pair for which to find matches -- or multiple pairs at once. This returns a 'matched.set' object. In practice, this object is a named list with some added attributes (lag, names of variables, refinement method). Each entry in the list is a vector containing the unit ids of control units that are in a matched set. Additionally, each entry corresponds to a t/id pair and the names of each member of the list will reflect this, with a `[id varable]`.`[time variable]` name scheme. Matched set objects are implemented as lists, but the default printing behavior is that of a data frame. One can toggle a `verbose` option for more information to print as a list.
-
-One new assumption that must be made (at least, for right now) to use these functions is that unit ids must be integers and time variable data must be sequential integers. In practice, converting the data to conform with these expectation is not burdensome. One can use `as.factor` and `as.integer` functions to format data appropriately. 
-
-
+We can use the `findAllTreated` function to give us a list of treated units (their unique identifiers, and time of treatment) that might have a matched set of control units. This information comes in the form of a data frame object, with each row representing a particular pair. Note that this output includes treated units that might not have any suitable controls with which to be matched. 
+ 
 ```{r}
 treateds <- findAllTreated(subdem, "dem", "year", "wbcode2")
+```
+
+We can then  use the `get.matchedsets` function along with the output of the `findAllTreated` function to help actually find matched sets. The 'get.matchedsets' function accepts corresponding time/unit id pairs, along with the lag period over which to This returns a 'matched.set' object and important information about the data set to operate. The matched sets of controls/treated units returned from the `get.matchedset` function do not have any refinements applied.
+
+```{r}
 msets <- get.matchedsets(treateds$year, treateds$wbcode2, subdem, 4, "year", "wbcode2", "dem")
+```
+
+`get.matchedsets` returns an S3 object of the `matched.set` class. In practice, this object is a named list with some added attributes (lag, names of treatment, unit, and time variables by default). Each entry in the list is a vector containing the unit ids of control units that are in a matched set. Additionally, each entry corresponds to a time/unit id pair (the unit id of a treated unit and the time at which treatment occurred). This is reflected in the names of each element of the list, as the name scheme `[id varable]`.`[time variable]` is used. 
+
+Matched set objects are implemented as lists, but the default printing behavior resembles that of a data frame. One can toggle a `verbose` option on the `print` method to print as a list and also display a less summarized version of the matched set data.
+
+One requirement that must be imposed to use these functions is that unit ids must be integers and time variable data must be sequential/sortable integers. In practice, converting the data to conform with these expectation is not burdensome. One can use `as.factor` and `as.integer` functions to format data appropriately.
+
+```{r}
 names(msets)
 [1] "4.1992"  "4.1997"  "6.1973"  "6.1983"  "7.1991"  "7.1998"  "12.1992" "13.2003"
-```
-```{r}
+
 #data frame printing view: useful as a summary view with large data sets
 print(msets)
 
@@ -31,6 +41,8 @@ print(msets)
 7      12 1992                3
 8      13 2003                3
 
+#first column is unit id variable, second is time variable, and 
+# third is the number of controls in that matched set
 
 #prints as a list, shows all data at once
 print(msets, verbose = T)
@@ -70,7 +82,10 @@ attr(,"treated.var")
 ```
 The '[' and '[[' operators are implemented and should work intuitively. 
 
-Using '[' returns a subsetted "matched.set" object (list). Note how, by default, it prints like the full form of the `matched.set`. Using '[[' will return the unit ids of the control units in the specified matched set. Alternatively, you can use the `extract.set` function to get a matched set for a particular treated unit. Since `matched.set` objects are just lists with attributes, you can expect the `[` and `[[` functions to work similarly to how they would with a list. 
+Using '[' returns a subsetted "matched.set" object (list) The additional will be copied and transferred as well with the custom operator. Note how, by default, it prints like the full form of the `matched.set`. Using '[[' will return the unit ids of the control units in the specified matched set:
+
+Since `matched.set` objects are just lists with attributes, you can expect the `[` and `[[` functions to work similarly to how they would with a list. So, for instance, users can extract information about matched sets using numerical indices or by taking advantage of the naming scheme. 
+
 ```{r}
 msets[1]
   wbcode2 year matched.set.size
@@ -80,10 +95,12 @@ msets[1]
 msets[[1]]
 [1]  2  3 13
 
-in.set <- extract.set(msets, 4, 1992)
-print(in.set)
+msets["4.1992"] #equivalent to msets[1]
   wbcode2 year matched.set.size
 1       4 1992                3
+
+msets[["4.1992"]] #equivalent to msets[[1]]
+[1]  2  3 13
 ```
 
 Calling `plot` on a `matched.set` object will display a histogram of the sizes of the matched sets. 
@@ -145,4 +162,3 @@ DisplayTreatment(unit.id = "wbcode2", time.id = "year", treatment = 'dem', data 
 DisplayTreatment(unit.id = "wbcode2", time.id = "year", treatment = 'dem', data = subdem, matched.set = msets[1], show.set.only = T)
 ```
 ![](https://github.com/adamrauh/panel-data/blob/master/dtplot2.png)
-
