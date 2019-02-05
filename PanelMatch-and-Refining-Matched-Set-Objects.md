@@ -1,5 +1,3 @@
-# PanelMatch and Refining Matched Set Objects
-
 The `PanelMatch` function performs two major operations:
 
 1) Identifies treated units and matched sets of control units, which are matched *only* on the basis of having identical treatment histories over the specified lag window. 
