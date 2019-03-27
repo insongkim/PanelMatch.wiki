@@ -108,7 +108,7 @@ Calling `plot` on a `matched.set` object will display a histogram of the sizes o
 ```{r}
 plot(msets)
 ```
-![](https://github.com/adamrauh/panel-data/blob/master/Rplot02.png)
+![](https://github.com/adamrauh/panel-data/blob/master/Rplot03.png)
 The `summary` function provides a variety of information about the sizes of matched sets, number of empty sets, lag size, and also a data frame with some useful summary overview information. This "overview" data frame from the `summary` function is actually what gets printed by default when calling `print` on a `matched.set` object, so if one wanted to interact with that `data.frame` object, you could do that with the `overview` item from  `summary`. The `summary` function also has an option to print only the `overview` data frame. Toggle this by setting `verbose = FALSE`
 
 ```{r}
