@@ -30,7 +30,7 @@ PM.results <- PanelMatch(lag = 4, lead = 0:4, time.id = "year", unit.id = "wbcod
                           data = dem, match.missing = T, forbid.treatment.reversal = F,
                           covs.formula = ~ lag("tradewb", 1:4) + lag("y", 1:4), size.match = 5, qoi = "att")
 
-> attributes(PM.results)
+attributes(PM.results)
 $names
 [1] "att"
 
