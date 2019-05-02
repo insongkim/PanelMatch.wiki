@@ -4,7 +4,7 @@ uid <-unique(dem$wbcode2)[1:10]
 subdem <- dem[dem$wbcode2 %in% uid, ]
 DisplayTreatment(unit.id = "wbcode2", time.id = "year", treatment = 'dem', data = subdem)
 ```
-![](https://github.com/adamrauh/panel-data/blob/master/dtplot0.png)
+![](https://github.com/insongkim/repo-data/blob/master/panelmatch/dtplot0-2.png)
 
 We can use the `findAllTreated` function to give us a list of treated units (their unique identifiers, and time of treatment) that might have a matched set of control units. This information comes in the form of a data frame object, with each row representing a particular pair. Note that this output includes treated units that might not have any suitable controls with which to be matched. 
  
@@ -108,7 +108,7 @@ Calling `plot` on a `matched.set` object will display a histogram of the sizes o
 ```{r}
 plot(msets)
 ```
-![](https://github.com/adamrauh/panel-data/blob/master/Rplot03.png)
+![](https://github.com/insongkim/repo-data/blob/master/panelmatch/Rplot03-2.png)
 The `summary` function provides a variety of information about the sizes of matched sets, number of empty sets, lag size, and also a data frame with some useful summary overview information. This "overview" data frame from the `summary` function is actually what gets printed by default when calling `print` on a `matched.set` object, so if one wanted to interact with that `data.frame` object, you could do that with the `overview` item from  `summary`. The `summary` function also has an option to print only the `overview` data frame. Toggle this by setting `verbose = FALSE`
 
 ```{r}
@@ -157,8 +157,8 @@ Passing a matched set (one treated unit and its corresponding set of controls) t
 ```{r}
 DisplayTreatment(unit.id = "wbcode2", time.id = "year", treatment = 'dem', data = subdem, matched.set = msets[1])
 ```
-![](https://github.com/adamrauh/panel-data/blob/master/dtplot1.png)
+![](https://github.com/insongkim/repo-data/blob/master/panelmatch/dtplot1-2.png)
 ```{r}
 DisplayTreatment(unit.id = "wbcode2", time.id = "year", treatment = 'dem', data = subdem, matched.set = msets[1], show.set.only = T)
 ```
-![](https://github.com/adamrauh/panel-data/blob/master/dtplot2.png)
+![](https://github.com/insongkim/repo-data/blob/master/panelmatch/dtplot2-2.png)
