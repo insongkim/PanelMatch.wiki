@@ -139,12 +139,12 @@ attr(,"weights")
 0.5 0.5 
 ```
 
-Calling `plot` on a `matched.set` object will display a histogram of the sizes of the matched sets. The number of empty matched sets (treated unit/time id pairs with no suitable controls for a match) is noted in the subtitle.  
+Calling `plot` on a `matched.set` object will display a histogram of the sizes of the matched sets. By default, the number of empty matched sets (treated unit/time id pairs with no suitable controls for a match) is noted with a vertical bar at x = 0. One can include empty sets in the histogram by setting the `include.empty.sets` argument to `TRUE`
 
 ```{r}
-plot(msets)
+plot(msets, xlim = c(0, 4))
 ```
-![](https://github.com/insongkim/repo-data/blob/master/panelmatch/Rplot03-2.png)
+![](https://github.com/insongkim/repo-data/blob/master/panelmatch/vert_bar_histogram.png)
 The `summary` function provides a variety of information about the sizes of matched sets, number of empty sets, lag size, and also a data frame with some useful summary overview information. This "overview" data frame from the `summary` function is actually what gets printed by default when calling `print` on a `matched.set` object, so if one wanted to interact with that `data.frame` object, you could do that with the `overview` item from  `summary`. The `summary` function also has an option to print only the `overview` data frame. Toggle this by setting `verbose = FALSE`
 
 ```{r}
