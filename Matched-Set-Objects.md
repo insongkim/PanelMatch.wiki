@@ -102,7 +102,7 @@ attr(,"t.var")
 [1] "year"
 attr(,"id.var")
 [1] "wbcode2"
-attr(,"treated.var")
+attr(,"treatment.var")
 [1] "dem"
 attr(,"refinement.method")
 [1] "none"
